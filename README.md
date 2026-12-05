@@ -414,7 +414,7 @@ docker ps
 *Expected output shows `ecommerce-postgres`, `ecommerce-airflow-webserver`, and `ecommerce-airflow-scheduler` in `(healthy)` state.*
 
 ### 4. Trigger Airflow Pipeline
-1. Open your browser and navigate to: `http://localhost:8080`
+1. Open your browser and navigate to: `http://localhost:8081`
 2. Log in using default credentials:
    - **Username:** `admin`
    - **Password:** `admin`

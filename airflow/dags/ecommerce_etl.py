@@ -681,12 +681,25 @@ def transform_dimensions() -> None:
 
             # Log Fact Table Safety
             logging.info("FACT TABLE SAFETY")
-            if post_fact == 21603 and post_fact == pre_fact:
-                logging.info("[PASS] fact_sales rows unchanged: %d", post_fact)
+            
+            # FACT TABLE SAFETY
+            logging.info("FACT TABLE SAFETY")
+
+            # Dimension transformation must not modify the fact table.
+            # This also supports the first pipeline execution.
+            if post_fact == pre_fact:
+                logging.info(
+                    "[PASS] fact_sales rows unchanged: %d",
+                    post_fact
+                )
             else:
-                msg = f"[ERROR] fact_sales row count changed: {post_fact} (expected 21603)"
+                msg = (
+                    f"[ERROR] fact_sales row count changed during "
+                    f"dimension transformation: {pre_fact} -> {post_fact}"
+                )
                 logging.error(msg)
                 errors.append(msg)
+
 
             logging.info("=" * 50)
 

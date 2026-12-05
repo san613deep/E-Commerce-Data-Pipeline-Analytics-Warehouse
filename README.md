@@ -332,7 +332,7 @@ Get-Content .\sql\00_create_warehouse.sql -Raw |
 Verify the schemas:
 
 ```powershell
-docker compose exec postgres psql -U ecommerce_user -d ecommerce_dw -c "\\dn"
+docker compose exec postgres psql -U ecommerce_user -d ecommerce_dw -c "\dn"
 ```
 
 You should see `staging` and `analytics` (as well as `public`, which Airflow uses for its metadata tables).
@@ -340,13 +340,13 @@ You should see `staging` and `analytics` (as well as `public`, which Airflow use
 Verify the staging tables:
 
 ```powershell
-docker compose exec postgres psql -U ecommerce_user -d ecommerce_dw -c "\\dt staging.*"
+docker compose exec postgres psql -U ecommerce_user -d ecommerce_dw -c "\dt staging.*"
 ```
 
 Verify the analytics tables:
 
 ```powershell
-docker compose exec postgres psql -U ecommerce_user -d ecommerce_dw -c "\\dt analytics.*"
+docker compose exec postgres psql -U ecommerce_user -d ecommerce_dw -c "\dt analytics.*"
 ```
 
 The staging schema should contain four tables; the analytics schema should contain three dimensions and one fact table.
